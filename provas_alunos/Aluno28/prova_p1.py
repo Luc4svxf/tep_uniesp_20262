@@ -8,8 +8,8 @@ INSTRUÇÕES
 - Ao terminar, salve como  prova_p1_SEUNOME.py  e envie o arquivo.
 """
 
-NOME = "__________________________"       # preencha com seu nome completo
-MATRICULA = "__________________________"  # preencha com sua matrícula
+NOME = "Lucas Vinícius Xavier Fernandes"       # preencha com seu nome completo
+MATRICULA = "2026211510473"  # preencha com sua matrícula
 
 
 # ---------------------------------------------------------------------------
@@ -21,7 +21,15 @@ MATRICULA = "__________________________"  # preencha com sua matrícula
 # ---------------------------------------------------------------------------
 
 resposta_1 = """
-Escreva sua resposta aqui, substituindo este texto.
+A lista guarda uma sequência ordenada de itens e acessa cada um pela posição (índice, começando do 0). Já o dicionário guarda pares de chave e valor, acessando cada dado pelo nome da chave.
+
+Uso lista quando a ordem importa (ex.: uma lista de tarefas) e dicionário quando cada informação tem um rótulo (ex.: dados de um aluno).
+
+lista = ["html", "python"]
+print(lista[0])  # acessa o primeiro item -> "html"
+
+dicionario = {"pasta": "Aluno28", "turma": "TEP"}
+print(dicionario["pasta"])  # acessa o valor da chave -> "Aluno28"
 """
 
 
@@ -53,9 +61,19 @@ Escreva sua resposta aqui, substituindo este texto.
 # ---------------------------------------------------------------------------
 
 def alunos_aprovados(alunos, media_minima=6.0):
-    # Escreva sua solução aqui, substituindo a linha abaixo.
-    pass
+    aprovados = []
 
+    for aluno in alunos:
+        notas = aluno.get("notas", [])
+        if not notas:
+            continue
+
+        media = sum(notas) / len(notas)
+        if media >= media_minima:
+            aprovados.append(aluno["nome"])
+
+    return sorted(aprovados)
+    pass
 
 # ---------------------------------------------------------------------------
 # TESTES (não altere esta parte)
